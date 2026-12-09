@@ -128,7 +128,7 @@ Pass threshold: 80/100, with no single dimension below half credit.
 
 ## References
 
-- Object Management Group, **Business Process Model and Notation (BPMN) 2.0** specification. <!-- needs-research: exact current revision number and publication date -->
+- Object Management Group, **Business Process Model and Notation (BPMN)**, version 2.0.2, December 2013 (OMG document formal/13-12-09; also published as ISO/IEC 19510:2013) — https://www.omg.org/spec/BPMN/2.0.2/.
 - NIST, **AI Risk Management Framework (AI RMF 1.0)** — https://www.nist.gov/itl/ai-risk-management-framework. Used here for the Govern/Manage expectations around decision authority, review gates, and provenance.
 - OWASP, **Machine Learning Security Top 10** — https://owasp.org/www-project-machine-learning-security-top-10/. Relevant to the extraction and retrieval steps (input manipulation, output integrity) when productionizing the TO-BE.
 - MITRE **ATLAS** — https://atlas.mitre.org/. Useful threat-modeling reference when the TO-BE is implemented, particularly for the retrieval and drafting components.

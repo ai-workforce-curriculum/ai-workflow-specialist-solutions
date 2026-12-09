@@ -327,7 +327,7 @@ Node `typeVersion` numbers and exact parameter shapes drift across n8n releases 
 | Upstream named node   | `{{ $node["Set - Normalize"].json.request_id }}`                 | Field on the single-item output of a named earlier node  |
 | Workflow / execution  | `{{ $workflow.id }}`, `{{ $execution.id }}`                      | Workflow ID, this execution's ID                         |
 | Time                  | `{{ $now.toISO() }}`                                             | ISO-8601 timestamp of execution                          |
-| Inline JS             | `{{ ($json.body.text || '').slice(0, 4000) }}`                   | JS expression evaluated inside `{{ }}`                   |
+| Inline JS             | `{{ ($json.body.text \|\| '').slice(0, 4000) }}`                 | JS expression evaluated inside `{{ }}`                   |
 | Build an object       | `={{ { a: $json.x, b: 1 } }}`                                    | Object literal returned as JSON                          |
 
 ### 2.4 Credentials and secret handling
@@ -353,7 +353,7 @@ A reviewer can validate the submission without executing it by inspecting the ex
 
 1. Open the submitted `.json` — confirm the top-level `nodes` array contains at least: one trigger node (`n8n-nodes-base.webhook` or `n8n-nodes-base.scheduleTrigger`), one LLM node (`@n8n/n8n-nodes-langchain.openAi` or an `httpRequest` to a chat completions endpoint), one `n8n-nodes-base.if` or `n8n-nodes-base.switch`, and at least one output node (`slack`, `emailSend`, `gmail`, or `respondToWebhook`).
 2. Confirm the `connections` block wires those nodes in order Trigger -> prep -> LLM -> IF/Switch -> outputs, with both branches of the IF connected.
-3. Grep the JSON for `sk-`, `xoxb-`, `Bearer `, raw email passwords, or any field named `apiKey` with a non-empty string value. Any hit = fail (secret leaked into export).
+3. Grep the JSON for `sk-`, `xoxb-`, the prefix `Bearer` followed by a space, raw email passwords, or any field named `apiKey` with a non-empty string value. Any hit = fail (secret leaked into export).
 4. Confirm every credentialed node references a Credential by name/ID, not inline values.
 5. Confirm at least one Set / Code node performs input normalization before the LLM call (length cap, type coercion, or HTML strip). Raw passthrough of untrusted input into the LLM = fail.
 6. Confirm the LLM node uses JSON-mode or an equivalent structured output, OR there is a Code / Set node that parses the LLM response before the IF.

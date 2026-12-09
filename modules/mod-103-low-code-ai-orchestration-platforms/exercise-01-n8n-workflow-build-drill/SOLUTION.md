@@ -64,7 +64,7 @@ Rationale: length cap + strip-HTML limits prompt-injection and token blow-ups (O
 **Node 4 — Set (Parse model output)**
 
 - Type: `n8n-nodes-base.set`
-- `parsed` = `={{ JSON.parse($json.message.content) }}` (field name depends on the OpenAI node version; `message.content` is typical — <!-- needs-research: exact output field name for @n8n/n8n-nodes-langchain.openAi in the target n8n version -->)
+- `parsed` = `={{ JSON.parse($json.message.content) }}` (field name depends on the OpenAI node version; `message.content` is typical — verify against a real execution in your installed version, per the [LangChain OpenAI node docs](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.openai/))
 - `category`   = `={{ $json.parsed.category }}`
 - `confidence` = `={{ $json.parsed.confidence }}`
 - `summary`    = `={{ $json.parsed.summary }}`
@@ -317,7 +317,7 @@ The following is a minimal, importable skeleton. IDs, positions, `webhookId`, cr
 }
 ```
 
-Node `typeVersion` numbers and exact parameter shapes drift across n8n releases — treat them as placeholders. <!-- needs-research: current typeVersion values for n8n-nodes-base.set, if, respondToWebhook, slack, emailSend, and @n8n/n8n-nodes-langchain.openAi in the learner's installed n8n version -->
+Node `typeVersion` numbers and exact parameter shapes drift across n8n releases — treat them as placeholders and confirm them against the node versions in your installed n8n instance before importing.
 
 ### 2.3 Expression cheatsheet used in this workflow
 
@@ -342,7 +342,7 @@ Node `typeVersion` numbers and exact parameter shapes drift across n8n releases 
 - For self-hosted: run n8n behind TLS; the Webhook endpoint is internet-exposed and will accept any payload matching the auth header.
 - Governance mapping (NIST AI RMF `GOVERN 1.4`, `MAP 4.1`, `MEASURE 2.6`):
   - Record which model + version is called (write it into the Set - Parse output or workflow description).
-  - Decide retention for `Executions` showing full prompts / responses. If `text` may contain PII, set `EXECUTIONS_DATA_MAX_AGE` and disable `saveDataSuccessExecution: all` for production. <!-- needs-research: exact env var name and default value for execution data pruning in current n8n version -->
+  - Decide retention for `Executions` showing full prompts / responses. If `text` may contain PII, enable pruning via `EXECUTIONS_DATA_PRUNE` (default `true`), tighten `EXECUTIONS_DATA_MAX_AGE` (default `336` hours / 14 days), and disable `saveDataSuccessExecution: all` for production (see [n8n executions env vars](https://docs.n8n.io/hosting/configuration/environment-variables/executions/)).
 - Threat mapping:
   - Prompt-injection in `body.text` is OWASP ML Top 10 ML01 (Input Manipulation) and aligns with MITRE ATLAS prompt-injection techniques against LLM-integrated applications — the length cap and HTML strip are mitigations, not full fixes.
   - Leaking the OpenAI key via workflow export maps to OWASP ML05 (Model Theft) adjacent concerns and generic secret-exposure; this is why credentials never serialize into the JSON.

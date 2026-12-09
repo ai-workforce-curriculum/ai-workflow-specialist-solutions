@@ -47,7 +47,7 @@ Chain three Formatter steps (Zapier Replace is single-pattern per step):
 
 Feed `Body Plain` through all three; the final output (call it `body_sanitised`) is what you send to the model. Keep the original `Body Plain` only in the Gmail trigger output — do NOT map it into the AI step.
 
-<!-- needs-research: whether Zapier's current data-retention default is confirmed and documented for AI step inputs on paid plans, or whether learners should link customers to zapier.com/privacy/data-retention for current numbers -->
+> **Retention note:** Zap-history retention (which stores AI-step inputs and outputs) is plan-dependent and changes over time. Point customers at the vendor's current page rather than quoting numbers: [Customize data retention in Zapier](https://help.zapier.com/hc/en-us/articles/8496327478413-Customize-data-retention-in-Zapier).
 
 ### 2.4 Step 3 — Pre-model filter
 

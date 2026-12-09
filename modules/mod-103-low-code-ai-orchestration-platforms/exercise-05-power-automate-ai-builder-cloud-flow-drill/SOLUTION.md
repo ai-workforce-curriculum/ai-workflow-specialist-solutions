@@ -7,7 +7,7 @@ Build an automated Power Automate **cloud flow** (not desktop/RPA) that triggers
 Key design points:
 
 - Flow runs in a **named Power Platform environment** with a confirmed **DLP (Data Loss Prevention) policy** classification for every connector used (SharePoint, Dataverse, Office 365 Outlook, AI Builder).
-- **AI Builder credits are consumed per model call** — the trigger/branching logic is designed to short-circuit before the AI Builder action when possible (e.g., filter on file extension), so credits aren't burned on garbage input. <!-- needs-research: current per-credit page/document consumption rate for Extract information from documents (prebuilt invoices) — confirm against Microsoft Learn AI Builder credit consumption docs at build time -->
+- **AI Builder credits are consumed per model call** — the trigger/branching logic is designed to short-circuit before the AI Builder action when possible (e.g., filter on file extension), so credits aren't burned on garbage input. Per the [AI Builder capability rate table](https://learn.microsoft.com/ai-builder/administer-licensing#aibuildercapabilityrate-table), invoice/receipt/identity-document analysis is billed at 32 AI Builder credits per page; confirm the current rate for your tenant at build time, since Microsoft is migrating AI Builder consumption toward Copilot Credits.
 - Cloud flows author expressions in the **Workflow Definition Language (WDL)** — `outputs()`, `triggerOutputs()`, `body()`, `coalesce()`, `if()`, `formatNumber()`. **Power Fx is not used here** — Power Fx is the expression language for canvas Power Apps and some Dataverse formula columns, not for standard cloud-flow actions.
 - The flow treats AI output as untrusted: schema-validated via **Parse JSON**, defaults applied via `coalesce()`, and a human-in-the-loop approval gate for high-value extractions. This aligns to NIST AI RMF `MEASURE` and `MANAGE` functions and to OWASP ML Top 10 **ML06 AI Supply Chain Attacks** / **ML02 Data Poisoning** posture when ingesting third-party documents.
 
@@ -41,7 +41,7 @@ Key design points:
 4. **Extract information from invoices [AI Builder]**
    - Action: **Extract information from invoices** (prebuilt) — or **Predict** on a custom document-processing model.
    - Invoice file / Document: `body('Get_file_content_using_path')` (dynamic content: *File Content*).
-   - Note: AI Builder consumes credits on every successful call; a failure before completion generally does not consume credits, but retries do. <!-- needs-research: confirm credit-consumption behavior on throttled/retried AI Builder calls per current Microsoft Learn guidance -->
+   - Note: AI Builder credits are consumed by each model execution, and Microsoft Learn does not publish a specific guarantee that failed or throttled calls are free versus charged — treat every retry as a chargeable call for budgeting purposes and verify against the current [Licensing and AI Builder credits](https://learn.microsoft.com/ai-builder/credit-management) guidance. Invoice/receipt document-processing is additionally rate-limited (see the [Invoice processing prebuilt model](https://learn.microsoft.com/ai-builder/prebuilt-invoice-processing) doc) — implement exponential backoff rather than tight retry loops.
 
 5. **Parse JSON** (explicit schema — do not trust raw dynamic content)
    - Content: `outputs('Extract_information_from_invoices')?['body']`
@@ -61,7 +61,7 @@ Key design points:
        }
      }
      ```
-   - Exact JSON key names depend on the model version; inspect a sample run's raw outputs before locking the schema. <!-- needs-research: current field key names for Invoice processing prebuilt model output per Microsoft Learn -->
+   - Exact JSON key names depend on the model version; inspect a sample run's raw outputs before locking the schema. The current [Invoice processing prebuilt model output reference](https://learn.microsoft.com/ai-builder/prebuilt-invoice-processing) publishes keys including `VendorName`, `InvoiceTotal`, `InvoiceDate`, `CustomerName`, `InvoiceId`, `DueDate`, `AmountDue`, `SubTotal`, `TotalTax`, and collection fields such as `Items`, each with a companion confidence score.
 
 6. **Compose — normalise fields with coalesce()**
    - `vendor`:  `coalesce(body('Parse_JSON')?['fields']?['VendorName']?['value'], 'UNKNOWN_VENDOR')`
@@ -113,7 +113,7 @@ Key design points:
 
 - **Environment**: this flow is bound to `contoso-ap-prod`. Moving between environments (dev → test → prod) uses solutions + environment variables for the SharePoint site, Dataverse table logical name, and approver email — do not hardcode.
 - **DLP**: before deploying, confirm the environment's DLP policy classifies AI Builder, SharePoint, Dataverse, Office 365 Outlook, and Approvals in the **same data group** (typically Business). Mixing groups blocks the flow at save time.
-- **Credit budgeting**: AI Builder credits are pooled at the environment level. Add an **Admin → AI Builder → Credit consumption** review to weekly ops. <!-- needs-research: current AI Builder credit allocation and overage behaviour per Microsoft Learn licensing docs -->
+- **Credit budgeting**: AI Builder credits are purchased at the tenant and can be allocated to a specific environment or left as a tenant pool; monthly consumption resets and unused capacity does not roll over, and overage either falls back to Copilot Credits or blocks AI Builder actions until capacity is reallocated or purchased (see [Licensing and AI Builder credits](https://learn.microsoft.com/ai-builder/credit-management)). Add an **Admin → AI Builder → Credit consumption** review to weekly ops.
 - **AI RMF mapping**: this flow exercises `GOVERN` (DLP + env isolation), `MAP` (documented input/output schema), `MEASURE` (confidence threshold + approval sampling), `MANAGE` (run-after error branch + Dataverse audit row).
 - **MITRE ATLAS relevance**: documents are an untrusted ingestion surface — relevant techniques include **AML.T0051 LLM Prompt Injection** (if the file content later feeds a GPT prompt), **AML.T0043 Craft Adversarial Data**, and **AML.T0010 ML Supply Chain Compromise** if the prebuilt model is substituted.
 
@@ -126,7 +126,7 @@ Key design points:
 5. **High-total path**: upload an invoice with total > $5000; confirm approval is requested regardless of confidence.
 6. **Missing field resilience**: upload a PDF that will not yield a vendor; confirm the Dataverse row stores `UNKNOWN_VENDOR` (proving `coalesce()` fired) rather than erroring out.
 7. **Failure branch**: temporarily point **Get file content** at a bad path to force failure; confirm the `has failed` branch logs an error row and emails the owner, and the main branch does not execute downstream actions.
-8. **Credit accounting**: run the admin **AI Builder → Credit consumption** report for the environment immediately before and after a batch of 10 test invoices; delta should be bounded and within the environment's monthly allocation. <!-- needs-research: exact consumption units for Invoice processing (per page vs per document) per current Microsoft Learn docs -->
+8. **Credit accounting**: run the admin **AI Builder → Credit consumption** report for the environment immediately before and after a batch of 10 test invoices; delta should be bounded and within the environment's monthly allocation. Invoice processing is billed per page (not per document) per the [AI Builder capability rate table](https://learn.microsoft.com/ai-builder/administer-licensing#aibuildercapabilityrate-table), so a 10-invoice batch of single-page invoices should consume ~320 AI Builder credits.
 9. **DLP check**: in the Power Platform admin centre, open the DLP policy covering the environment and verify every connector in the flow is listed in the same classification group. Save fails if misaligned.
 10. **Solution export**: export the flow as part of a managed solution with environment variables substituted; import to a sibling environment and confirm it activates without hardcoded references.
 

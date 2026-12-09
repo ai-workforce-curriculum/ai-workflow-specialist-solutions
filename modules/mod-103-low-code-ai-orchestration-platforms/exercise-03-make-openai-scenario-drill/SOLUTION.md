@@ -98,7 +98,7 @@ Make bills **per operation**, and every module execution per bundle is one opera
 - **Optimization 3 — collapse the Router.** If two routes always hit the same downstream (e.g., Approve and Reject both log to Sheets), merge them with an `OR` filter on a single route.
 - **Scheduling.** For a Webhook trigger, scheduling is immediate. For a Schedule trigger, prefer longer intervals (`every 15 min`) over short ones (`every 1 min`) unless latency is required — short intervals burn operations even when the input array is empty, because the trigger module itself counts as one operation per run.
 
-<!-- needs-research: current Make.com per-operation price and included-operations-per-plan — vendor pricing changes frequently; do not hard-code. -->
+> **Pricing note:** Make's per-operation price and the operations allowance included with each plan change over time. Check the vendor's live pricing page before sizing a scenario: https://www.make.com/en/pricing.
 
 ## 3. Validation steps
 

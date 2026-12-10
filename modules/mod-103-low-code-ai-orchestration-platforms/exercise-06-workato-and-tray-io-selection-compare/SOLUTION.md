@@ -106,9 +106,10 @@ For the HR onboarding scenario as described:
 1. **If the scenario shifts to open-ended, multi-tool AI agents** (e.g., an
    HR assistant that autonomously decides which downstream systems to call
    based on free-text manager instructions), the AI-primitive weight should
-   rise to ~35% and Tray.io's documented agent/tool-calling abstraction
-   becomes more compelling. <!-- needs-research: confirm current scope of
-   Tray Merlin agent tool-calling vs. Workato's equivalent primitive -->
+   rise to ~35% and the comparative depth of Tray Merlin Agent Builder's
+   Workflows-as-Tools model against Workato Agent Studio's skills / MCP
+   tool-calling (both cited in the AI-native primitives row above) becomes
+   the discriminator.
 2. **If the pricing-model shape is a hard constraint** — e.g., the buyer
    insists on named-user pricing or refuses task-metered pricing — the
    vendor whose published model shape does not match is eliminated
@@ -243,13 +244,11 @@ Official sources (required):
 Vendor documentation (feature descriptions only, no pricing/SLA invention):
 
 - Workato — **Workato product documentation** — https://docs.workato.com/
-- Workato — **Workato AI and Workbot documentation** —
-  https://docs.workato.com/ (navigate to AI / Workbot sections)
-  <!-- needs-research: direct deep-link for current Workato AI primitives landing page -->
+- Workato — **Workato Agentic / Agent Studio documentation** —
+  https://docs.workato.com/agentic/agentic.html
 - Tray.io — **Tray.io product documentation** — https://tray.io/documentation
-- Tray.io — **Tray AI Studio / Merlin documentation** —
-  https://tray.io/documentation
-  <!-- needs-research: direct deep-link for current Tray AI Studio / Merlin agent docs landing page -->
+- Tray.io — **Tray Merlin Agent Builder documentation** —
+  https://tray.ai/documentation/platform/artificial-intelligence/agent-builder/overview
 
 Practitioner reference (framed as example only, not authoritative):
 

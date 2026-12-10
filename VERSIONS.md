@@ -5,3 +5,4 @@
 | Date | Work ID | Scope | Title |
 |---|---|---|---|
 | 2026-12-08 | `fill-mod-101-ai-workflow-specialist-position-and-foundations-solutions` | `mod-101-ai-workflow-specialist-position-and-foundations` | Fill mod-101-ai-workflow-specialist-position-and-foundations module exercise solutions |
+| 2026-12-09 | `fill-mod-105-workflow-prompt-engineering-solutions` | `mod-105-workflow-prompt-engineering` | Fill mod-105-workflow-prompt-engineering module exercise solutions |

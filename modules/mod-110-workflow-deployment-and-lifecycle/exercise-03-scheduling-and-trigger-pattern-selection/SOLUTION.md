@@ -183,7 +183,8 @@ but short-circuits.
 Design:
 
 - Dedup key = `slack:{team_id}:{event_id}`.
-- TTL = 24 h. Slack retries up to 3 times within ~1 hour, so 24 h is a
+- TTL = 24 h. Slack retries up to 3 times (immediately, after 1 minute, then
+  after 5 minutes — see https://docs.slack.dev/apis/events-api/), so 24 h is a
   generous safety margin that also absorbs operator-driven replays.
 - Store = Redis `SET key value NX EX 86400`. If `NX` returns null, we have
   seen this event; emit a structured `duplicate_event` log and exit.
@@ -229,7 +230,7 @@ queue:
   name: slack-events-prod
   type: sqs            # or Pub/Sub, Redis Streams; same semantics
   visibility_timeout_s: 120
-  max_in_flight: 20     # cap concurrent LLM calls; tune to provider rate limit
+  max_in_flight: 20     # cap concurrent LLM calls; in n8n queue mode this maps to N8N_CONCURRENCY_PRODUCTION_LIMIT (docs.n8n.io/hosting/scaling/concurrency-control/); tune to provider rate limit
   message_retention_s: 1209600   # 14 days, matches DLQ forensic window
 
 retry:
@@ -463,6 +464,3 @@ Follow in order. Each step has a precise pass condition.
   (Polling vs. instant triggers, Webhooks by Zapier.)
 - Microsoft Power Automate documentation — https://learn.microsoft.com/en-us/power-automate/
   (Instant, scheduled, and automated cloud flow trigger taxonomy.)
-
-<!-- needs-research: exact current Slack Events API retry count and backoff schedule; treat the "~3 retries within 1 hour" figure as approximate until re-verified against api.slack.com. -->
-<!-- needs-research: n8n queue-mode exact concurrency knobs for the worker flow in the deployed version; map max_in_flight to the correct env var (EXECUTIONS_MODE / N8N_CONCURRENCY_* ) at implementation time. -->

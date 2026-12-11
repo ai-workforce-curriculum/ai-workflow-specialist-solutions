@@ -360,7 +360,7 @@ workflows/ticket-triage/
       EXPORTED_BY                         # user or service account
 ```
 
-For Copilot Studio see https://learn.microsoft.com/en-us/microsoft-copilot-studio/ (follow the "Import and export" and "Environments" sections). For n8n see https://docs.n8n.io/ (follow the "Workflows / Export and import" sections). <!-- needs-research: exact Copilot Studio export-API endpoint and whether it supports revision IDs in the response -->
+For Copilot Studio, export is solution-based (the agent is packaged inside a Dataverse/Power Platform solution zip, not a single REST endpoint returning a revision ID) — see https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-solutions-import-export. For n8n see https://docs.n8n.io/ (follow the "Workflows / Export and import" sections).
 
 ## 3. Validation steps
 

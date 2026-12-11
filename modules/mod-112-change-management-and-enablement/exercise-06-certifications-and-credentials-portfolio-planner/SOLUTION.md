@@ -69,13 +69,13 @@ The following are **real programs** whose owning bodies the specialist can verif
 
 **Governance / risk**
 
-- **IAPP AIGP — Artificial Intelligence Governance Professional**. A formal certification from the International Association of Privacy Professionals, aimed at governance, risk, and compliance practitioners around AI. Verify current prerequisites, body of knowledge, and exam fee on the IAPP site. <!-- needs-research: current IAPP AIGP exam blueprint version -->
+- **IAPP AIGP — Artificial Intelligence Governance Professional**. A formal certification from the International Association of Privacy Professionals, aimed at governance, risk, and compliance practitioners around AI. Verify current prerequisites, body of knowledge, and exam fee on the IAPP site (the Body of Knowledge / Exam Blueprint is versioned and revised periodically; confirm the current version at <https://iapp.org/certify/aigp/>).
 - **IAPP CIPP** family (region-specific privacy certifications — CIPP/E, CIPP/US). Not AI-specific, but privacy literacy is a prerequisite for most governance conversations; the specialist chooses the region relevant to their jurisdiction.
-- **ISACA** family (audit, risk, security). ISACA has introduced AI-adjacent credentials; verify currently available programs on the ISACA site before committing. <!-- needs-research: current ISACA AI-specific credential name and exam blueprint -->
+- **ISACA** family (audit, risk, security). ISACA has introduced AI-adjacent credentials — the "Advanced in AI" track includes AAIA (Audit), AAISM (Security Management), and AAIR (Risk), each with a prerequisite certification such as CISA, CISM, or CISSP. Verify currently available programs and prerequisites on the ISACA site before committing (<https://www.isaca.org/credentialing>).
 
 **Cloud / platform**
 
-- The hyperscaler the organization uses has an AI/ML certification family (e.g., AWS, Microsoft Azure, Google Cloud). Each provider publishes exam codes and blueprints that evolve annually; specialists pick the one matched to their org's stack. <!-- needs-research: current AWS/Azure/Google Cloud AI certification exam codes and blueprints -->
+- The hyperscaler the organization uses has an AI/ML certification family (e.g., AWS Certified Machine Learning Engineer – Associate, Microsoft Azure AI Engineer Associate, Google Cloud Professional Machine Learning Engineer). Each provider publishes exam codes and blueprints that evolve — AWS, Azure, and Google all revised or retired AI/ML exams during 2025–2026 — so specialists verify the current code and blueprint on the provider's certification page before enrolling.
 - If the org uses specific orchestration platforms covered in mod-103, those vendors may have their own certifications; evaluate them as product/vendor credentials.
 
 **Product / vendor**
@@ -241,9 +241,9 @@ A reviewer can call the portfolio plan "ready" when:
 - OWASP Machine Learning Security Top 10 — <https://owasp.org/www-project-machine-learning-security-top-10/>. Reading + practice; not a certification. OWASP also publishes the Top 10 for LLM Applications used in mod-109 ex-05.
 - MITRE ATLAS — <https://atlas.mitre.org/>. Attacker-perspective knowledge base; used, not certified.
 - ISO/IEC 42001:2023 — AI management systems. Published international standard (ISO). Specialists verify training availability through ISO and accredited training bodies.
-- IAPP — International Association of Privacy Professionals. Owns AIGP and CIPP certifications. Verify current programs at the IAPP site. <!-- needs-research: current IAPP AIGP exam blueprint version -->
-- ISACA — audit, risk, and security professional body. Has introduced AI-adjacent credentials; verify current offerings on the ISACA site. <!-- needs-research: current ISACA AI-specific credential name and exam blueprint -->
-- Hyperscaler AI/ML certifications (AWS, Microsoft Azure, Google Cloud). <!-- needs-research: current AWS/Azure/Google Cloud AI certification exam codes and blueprints -->
+- IAPP — International Association of Privacy Professionals. Owns AIGP and CIPP certifications. The AIGP Body of Knowledge / Exam Blueprint is versioned; verify the current version at <https://iapp.org/certify/aigp/>.
+- ISACA — audit, risk, and security professional body. Has introduced the "Advanced in AI" credential track (AAIA, AAISM, AAIR); verify current offerings and prerequisites at <https://www.isaca.org/credentialing>.
+- Hyperscaler AI/ML certifications — AWS Certified Machine Learning Engineer – Associate (<https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/>), Microsoft Azure AI Engineer Associate (<https://learn.microsoft.com/credentials/certifications/azure-ai-engineer/>), Google Cloud Professional Machine Learning Engineer (<https://cloud.google.com/learn/certification/machine-learning-engineer>). Exam codes and blueprints are revised periodically; verify the current code on the provider's page before enrolling.
 - mod-101 to mod-112 (this curriculum) — source of the competency map.
 - mod-109 exercise-05 — OWASP LLM Top 10 register the specialist cites as demonstrated practice.
 - mod-111 exercise-01 — measurement protocol the specialist cites as demonstrated practice.

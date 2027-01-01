@@ -272,7 +272,7 @@ Pass requires **all** of the following:
 - OWASP Machine Learning Security Top 10: <https://owasp.org/www-project-machine-learning-security-top-10/>
 - MITRE ATLAS (adversarial-ML tactics, incl. data-poisoning and exfiltration patterns relevant to ingestion): <https://atlas.mitre.org/>
 - Microsoft Graph connectors — overview and ACL ingestion: <https://learn.microsoft.com/en-us/graph/connecting-external-content-connectors-overview>
-- Microsoft Graph change notifications (webhooks) and delta query: <http://web.archive.org/web/20231212131155/https://learn.microsoft.com/en-us/graph/webhooks> and <https://learn.microsoft.com/en-us/graph/delta-query-overview>
+- Microsoft Graph change notifications (webhooks) and delta query: <http://web.archive.org/web/20231212131155/http://web.archive.org/web/20231212131155/https://learn.microsoft.com/en-us/graph/webhooks> and <https://learn.microsoft.com/en-us/graph/delta-query-overview>
 - Atlassian Confluence Cloud REST API v2: <https://developer.atlassian.com/cloud/confluence/rest/v2/intro/>
 - Atlassian OAuth 2.0 (3LO) for Confluence/Jira apps: <https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/>
 - Google Drive API — `changes.list` (change feed) and push notifications: <https://developers.google.com/drive/api/guides/manage-changes> and <https://developers.google.com/drive/api/guides/push>
